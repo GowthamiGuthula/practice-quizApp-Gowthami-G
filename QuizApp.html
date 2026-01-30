@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #quiz-container {
+            margin-bottom: 20px;
+        }
+        .answer-button {
+            display: block;
+            margin: 5px 0;
+        }
+        #feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="quiz-container">
+        <h2 id="question-text">Question will appear here</h2>
+        <button class="answer-button" id="answer-0">Answer 1</button>
+        <button class="answer-button" id="answer-1">Answer 2</button>
+        <button class="answer-button" id="answer-2">Answer 3</button>
+        <button class="answer-button" id="answer-3">Answer 4</button>
+        <div id="feedback"></div>
+    </div>
+    <button id="next-question-button">Next Question</button>
+
+    <script>
+        const questions = [
+            {
+                question: "What is the capital of France?",
+                answers: ["Berlin", "Madrid", "Paris", "Rome"],
+                correctIndex: 2
+            },
+            {
+                question: "What is 2 + 2?",
+                answers: ["3", "4", "5", "6"],
+                correctIndex: 1
+            },
+            {
+                question: "What is the largest planet in our solar system?",
+                answers: ["Earth", "Mars", "Jupiter", "Saturn"],
+                correctIndex: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        const questionText = document.getElementById('question-text');
+        const answerButtons = [
+            document.getElementById('answer-0'),
+            document.getElementById('answer-1'),
+            document.getElementById('answer-2'),
+            document.getElementById('answer-3')
+        ];
+        const feedback = document.getElementById('feedback');
+        const nextQuestionButton = document.getElementById('next-question-button');
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionText.textContent = currentQuestion.question;
+            currentQuestion.answers.forEach((answer, index) => {
+                answerButtons[index].textContent = answer;
+                answerButtons[index].disabled = false;
+            });
+            feedback.textContent = '';
+        }
+
+        function handleAnswerClick(selectedIndex) {
+            const currentQuestion = questions[currentQuestionIndex];
+            if (selectedIndex === currentQuestion.correctIndex) {
+                feedback.textContent = 'Correct!';
+            } else {
+                feedback.textContent = `Wrong! The correct answer was "${currentQuestion.answers[currentQuestion.correctIndex]}".`;
+            }
+            answerButtons.forEach(button => button.disabled = true);
+        }
+        answerButtons.forEach((button, index) => {
+            button.addEventListener('click', () => handleAnswerClick(index));
+        });
+        nextQuestionButton.addEventListener('click', () => {
+            currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+            loadQuestion();
+        });
+        // Initial load
+        loadQuestion();
+
+        // Event listener for add button
+        addButton.addEventListener('click', addItem);
+
+        // Allow adding item on Enter key press
+        itemInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addItem();
+            }
+        });
+    </script>
+</body>
+</html> 
